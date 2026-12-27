@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu Portfólio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main>
+      <!-- TROQUE: seu nome e apresentação -->
+      <h1>Olá, eu sou Leonardo Pessano</h1>
+      <p>
+        Faço sites simples para pequenos negócios venderem e atenderem melhor.
+      </p>
+
+      <h2>Projetos</h2>
+      <div id="projetos"></div>
+
+      <h2>Contato</h2>
+      <p>Quer um site para o seu negócio?</p>
+      <a class="botao" id="whats" target="_blank">Falar no WhatsApp</a>
+    </main>
+
+    <script>
+      // TROQUE: seu número (55 + DDD + número, só dígitos)
+      const TELEFONE = "5555991258105";
+
+      // TROQUE: seus projetos. Deixe link vazio ("") enquanto não publicar.
+      const projetos = [
+        {
+          nome: "Cardápio online",
+          descricao:
+            "Carrinho com pedido enviado pelo WhatsApp. Projeto de demonstração.",
+          tags: "HTML · CSS · JavaScript",
+          link: "https://leopessano.github.io/kldoces/",
+        },
+      ];
+
+      document.getElementById("projetos").innerHTML = projetos
+        .map(
+          (p) => `
+  <div class="card">
+    <h3>${p.nome}</h3>
+    <p>${p.descricao}</p>
+    <p class="tags">${p.tags}</p>
+    ${p.link ? `<a class="botao" href="${p.link}" target="_blank">Ver projeto</a>` : ""}
+  </div>`,
+        )
+        .join("");
+
+      document.getElementById("whats").href = `https://wa.me/${TELEFONE}`;
+    </script>
+  </body>
+</html>
